@@ -1,4 +1,19 @@
-This page is an overview of the project structure. Below is a list of the important directories and files. Less important parts of the project are left out.
+# Main control flow
+
+The main control flow happens in the final data stage pass and is as follows:
+
+1. Enter through **data-final-fixes.lua**
+2. Settings are loaded in **config.lua**
+3. Logic is built (if necessary) for graph randomizations
+   1. **lib/graph/build-graph.lua** is used for the older graph randomizations
+   2. **new-lib/logic/init.lua** is used for newer randomizations (the ones in the **unified** folder)
+4. Graph randomizations are run, since they are more sensitive
+5. Numerical and miscellaneous randomizations are called
+6. Final fixes are applied and any warnings (like potential softlocks) are stashed to be reported to the user during game start
+
+# Main files and folders
+
+Below is a list of the important directories and files. Less important parts of the project are left out.
 
 ```
 root
@@ -22,16 +37,7 @@ root
 |- data-final-fixes.lua ........... Entry point for randomization
 ```
 
-The main control flow happens in the final data stage pass and is as follows:
-
-1. Enter through **data-final-fixes.lua**
-2. Settings are loaded in **config.lua**
-3. Logic is built (if necessary) for graph randomizations
-   1. **lib/graph/build-graph.lua** is used for the older graph randomizations
-   2. **new-lib/logic/init.lua** is used for newer randomizations (the ones in the **unified** folder)
-4. Graph randomizations are run, since they are more sensitive
-5. Numerical and miscellaneous randomizations are called
-6. Final fixes are applied and any warnings (like potential softlocks) are stashed to be reported to the user during game start
+# More detailed list of major files and folders
 
 The following is a more complete description of the project. It still does not list every file.
 
