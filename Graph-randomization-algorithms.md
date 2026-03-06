@@ -8,10 +8,10 @@ Graph randomizations are those that change the fundamental game progression, lik
 
 Graph randomization is composed of several parts, each building on the last. It's recommended that you work in order, starting from basic reachability logic. It's not required that you know the "full picture" before working on a specific part. Here is an overview of these parts:
 
-* **Logic:** Construction of graph of dependencies, also called game logic, which is described here [here](Encoding-dependencies)
-* **Sort:** The "topological sort" algorithm that finds what is reachable in what ways at each stage of the game
-* **Randomize:** The algorithms that scramble the dependency graph in clever ways
-* **Reflect:** The changes in the dependency graph are reflected onto the original game
+* **Logic:** Construction of graph of dependencies, also called game logic, which is described [here](Encoding-dependencies)
+* **Sort:** The "topological sort" algorithm that finds what is reachable in what ways at each stage of the game, described [here](Sorting)
+* **Randomize:** The algorithms that scramble the dependency graph in clever ways, described below
+* **Reflect:** The changes in the dependency graph are reflected onto the original game, described [here](Reflection)
 
 The diagram below shows the order in which parts can be learned.
 
