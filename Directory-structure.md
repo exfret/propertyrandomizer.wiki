@@ -98,6 +98,6 @@ root
 |- settings.lua ................... Settings prototype definitions
 ```
 
-# Credits
+# Acknowledgements
 
 There were large code contributions from Nifyr not included above. These are not currently being used to a large extent, but have greatly influenced the randomizer's development and still contain novel approaches that I haven't yet integrated into the newer libraries, so could be useful for someone wanting to get ideas.
