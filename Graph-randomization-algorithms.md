@@ -1,3 +1,5 @@
+# Overview
+
 Graph randomizations are those that change the fundamental game progression, like changing recipe ingredients, tech tree structure, etc. These are called "graph randomizations" because they operate by randomizing a graph of dependencies for encoding relationships like "to craft this recipe, you need these items." This is the fundamental difficulty with graph randomization: many methods easily lead to softlocks, so balancing is not just a matter of tweaking min/max values, but of designing algorithms in a clever way to prevent softlocks from ever occurring.
 
 <p align="center">
@@ -22,3 +24,7 @@ The diagram below shows the order in which parts can be learned.
 </p>
 
 If you know some things about game randomizers already, it is recommended that you still work through this documentation as I often use different methods from the standard way that randomizers work.
+
+# The algorithms
+
+TODO
