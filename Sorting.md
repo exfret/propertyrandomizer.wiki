@@ -20,7 +20,7 @@ Note that "Mine X" was an AND node with no incoming dependencies/prerequisites. 
 
 We want to perform topological sorts efficiently, because we do them several times during randomization and the full dependency graph for Factorio is on the order of tens of thousands of nodes. Luckily, there is an efficient way using an adaptation of [Kahn sort](https://en.wikipedia.org/wiki/Topological_sorting#Kahn's_algorithm) to work with OR nodes as well.
 
-Essentially, whenever we remove a node, we visit each of its _dependents_ (the nodes connected to its _outgoing_ edges) and check if they were just satisfied. That is, if a dependent is an AND node and this was the last edge/prereq it needed satisfied, or if it is an OR node and this is the first edge/prereq to be satisfied for it. If a dependent is newly satisfied, we add it to a queue, then move on to the next node in the queue. This repeats until we get to the end of the queue. The queue is initially populated with the source nodes (AND's with indegree/number of incoming edges equal to zero). We can also replace the queue with a stack, or take out nodes in a random order for different sort structures (a stack will be more depth-first whereas a queue will be more breadth-first).
+Essentially, whenever we remove a node, we visit each of its _dependents_ (the nodes connected to its _outgoing_ edges) and check if they were just satisfied. That is, if a dependent is an AND node and this was the last edge/prereq it needed satisfied, or if it is an OR node and this is the first edge/prereq to be satisfied for it. If a dependent is newly satisfied, we add it to a queue, then move on to the next node in the queue. This repeats until we get to the end of the queue. The queue is initially populated with the source nodes (AND's with indegree/number of incoming edges equal to zero).
 
 # An example
 
@@ -124,9 +124,11 @@ For more implementation details, see the relevant code files.
 
 There is also simplified python code (may not be up to date) located in the `docs/algorithms` python module included with the randomizer. This python code is purely for pedagogical use in understanding the algorithms and is not used in the mod.
 
-# Extensions
+# Variants and extensions (optional)
 
-Sorting can also be extended to decide not just boolean reachability, but reachability with extra "context" with regards to _how_ it is reachable. For example, we can find out if an item is reachable in an automatable way on Vulcanus, or can be made directly from Gleba materials without needing shipments from other planets. This is, like, a whole thing, so it's covered on [its own page](Logic-with-contexts).
+It's possible to replace the queue with a stack, or take out nodes in a random order for different sort structures (a stack will be more depth-first whereas a queue will be more breadth-first). The latter, a random ordering, is beneficial to reduce determinism and allow the randomization process to depend more on the seed. The order in which sources and dependents are added to the queue is also a place for customization.
+
+Also, sorting can be extended to decide not just boolean reachability, but reachability with extra "context" with regards to _how_ it is reachable. For example, we can find out if an item is reachable in an automatable way on Vulcanus, or can be made directly from Gleba materials without needing shipments from other planets. This is, like, a whole thing, so it's covered on [its own page](Logic-with-contexts).
 
 # Next steps
 
