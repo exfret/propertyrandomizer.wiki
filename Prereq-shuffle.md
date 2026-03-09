@@ -1,3 +1,5 @@
+_This page is best understood after you've read about the [dependency graph](Encoding-dependencies) and [sorting](Sorting)._
+
 # The basic idea
 
 At this point, we have an encoding for the game logic in the form of a [dependency graph](Encoding-dependencies) as well as a way of [finding a path through the game](Sorting), and the goal is to come up with a new dependency graph in a reasonable way from the original. (For how this translates into actual changes to the structure of the game, see the page on [reflection](Reflection)). Prereq shuffle is a way for doing this in a way that _inherently_ does not introduce softlocks. It does not even require backtracking.
