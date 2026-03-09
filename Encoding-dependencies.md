@@ -54,4 +54,4 @@ This shows that loops are possible in the dependency graph without actually prev
 
 # Next steps
 
-Now that you know what a dependency graph is, you're ready to learn about our methods for [sorting](Sorting) the dependency graph for finding what's reachable in an efficient manner. This is a key part in all graph randomization algorithms. You can also learn about how we [reflect](Reflect) the changes in the graph onto the game itself.
+Now that you know what a dependency graph is, you're ready to learn about our methods for [sorting](Sorting) the dependency graph for finding what's reachable in an efficient manner. This is a key part in all graph randomization algorithms. You can also learn about how we [reflect](Reflect) the changes in the graph onto the game itself. If you want to jump right into working on the dependency graph in the randomizer, it is recommended you first review the page on [its implementation](Simple-logic).
