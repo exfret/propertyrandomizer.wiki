@@ -36,7 +36,7 @@ The result of the above process is not particularly desirable. For example, copp
   With the new constraint, iron ore can only be used once
 </p>
 
-A helpful mental model is to not view prereqs as existing in a pool, in which a prereq duplicated a number of times equal to the number of times it can be used. For example, the below dependency graph would lead to the following pool of prereqs.
+A helpful mental model is to view prereqs as existing in a pool, in which a prereq duplicated a number of times equal to the number of times it can be used. For example, the below dependency graph would lead to the following pool of prereqs.
 
 <p align="center">
   <img src="https://i.imgur.com/3eB5GWA.jpeg" width="600">
