@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="https://i.imgur.com/UAIppMC.png" width="200">
+</p>
+
 # Overview
 
-This wiki is for explaining the mod, as well as the novel algorithms developed for it.
+Welcome! This wiki is for explaining the randomizer mod both in the specific context of Factorio, as well as the novel algorithms developed for it.
 
 # Getting started
 
