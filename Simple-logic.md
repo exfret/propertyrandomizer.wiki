@@ -15,12 +15,12 @@ Other than metadata used for keeping track of corresponding prototypes/Factorio 
 
 It's best to look into the code directly for the exact node types. Some of the most important, as of the writing of this, are listed below.
 
-TODO
+**TODO:** List common nodes
 
 # Optimization
 
-TODO: Go over lookups
+**TODO:** Go over lookups
 
-# Surface specific 
+# Specifying to surfaces 
 
-TODO
+**TODO:** Go over surface node duplication and switch into talking about contexts
