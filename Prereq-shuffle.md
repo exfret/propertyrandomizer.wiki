@@ -1,10 +1,40 @@
 _This page is best understood after you've read about the [dependency graph](Encoding-dependencies) and [sorting](Sorting)._
 
-# The basic idea
+# Motivation
 
-At this point, we have an encoding for the game logic in the form of a [dependency graph](Encoding-dependencies) as well as a way of [finding a path through the game](Sorting), and the goal is to come up with a new dependency graph in a reasonable way from the original. (For how this translates into actual changes to the structure of the game, see the page on [reflection](Reflection)). Prereq shuffle is a way for doing this in a way that _inherently_ does not introduce softlocks. It does not even require backtracking.
+Recall the fundamental goal of [graph randomization](Graph-randomization-algorithms), which is to change the progression of the game in a way so that it is still completable. Prereq shuffle is a way for doing this in a way that _inherently_ does not introduce softlocks. It does not even require backtracking. The premise is to find *one way* of completing the game, and make sure that *same way* is still possible after randomization. What do we mean by a "way of completing the game"? Well, that's just a topological sort! So the basic premise is to randomize so that a pre-chosen topological sort for the original dependency graph is still valid for the new one.
 
-The trick is to rely on an initial topological sort to decide on an ordering of what could come before something else. For an example, below is an example dependency graph and a topological sorting of it.
+How can we do that? Well, in what follows, let's assume we have a collection of AND nodes with some incoming connections we want to randomize. For example, this could correspond to changing the incoming connections to recipe nodes from item nodes, which represents randomizing the ingredients of those recipes.
+
+<p align="center">
+  <img src="https://i.imgur.com/ArbuQzh.jpeg" width="600">
+  <br>
+  In the example, we're only randomizing the orange-ish red edges
+</p>
+
+In a valid topological sorting, *all* the incoming edges for an AND node in the sort must come *before* that node (since an AND node requires all its prerequisites to be satisfied). In fact, the opposite direction is also true: so as long as we come up with a collection of new prereqs for each node with any incoming orange edges, where the start of that orange edge is before the node in our original topological sort, that original sort will still be valid. The following is an example of a topological sorting of the above with new randomized orange edges.
+
+<p align="center">
+  <img src="https://i.imgur.com/fq5COwX.jpeg" width="600">
+  <br>
+  Every orange edge still goes forward, making this valid
+</p>
+
+Note that *according to the topological sort above*, the following would *not* be valid.
+
+<p align="center">
+  <img src="https://i.imgur.com/wRXyITM.jpeg" width="600">
+  <br>
+  An edge goes backward, so this is no longer a valid completion order (copper plates need to come before iron plates)
+</p>
+
+Upon closer analysis, though, we see that the above randomization is still completable, i.e.- there is another topological sort so that we can still get through everything. In general, it could be possible that a randomization is valid in the sense of there existing a completion order that works for the new, randomized game, but none of those completion orders work for the original and vice versa. Coming up with such randomizations allows for more possibilities, but requires more complex algorithms that we'll go over another time.
+
+So, this gives us the goal of *keeping a particular fixed completion order possible*. (And we [already described](Sorting) how to find a completion order for the game in the first place!)
+
+# The method
+
+Let's stick with the idea of randomizing recipe ingredients and analyze the example below, which includes a dependency graph and a potential topological sorting of it.
 
 <p align="center">
   <img src="https://i.imgur.com/lOPhCK5.jpeg" width="600">
@@ -16,7 +46,11 @@ The trick is to rely on an initial topological sort to decide on an ordering of 
   We will now choose new incoming edges for each of the blue underlined nodes
 </p>
 
-The goal will be to decide new prerequisites for each recipe (blue underlined in the second image). We go in order, so first consider the copper plate recipe. This has the copper ore and iron ore prerequisites available. Let's say we randomly happen to choose the iron ore as the prerequisite to the copper plate crafting recipe. Now, copper plates cost iron ore! This continues, so once we get to electronic circuits, we have iron ore, copper ore, iron plates, copper plates, and copper cable as valid prereqs/ingredients to choose from.
+The goal will be to decide new prerequisites for each recipe (blue underlined in the second image). To do this, we go in order, so first consider the copper plate recipe. The only possible new prerequisites for this recipe are iron ore and copper ore. Every other item would have to come after copper plates according to the above topological order. Additionally, it doesn't matter whether we choose iron ore or copper ore, so just pick one at random. *It's that simple**.
+
+*_Admittedly, this is the basic version and it gets more complex later._
+
+Let's say we randomly happen to choose the iron ore as the prerequisite to the copper plate crafting recipe. Now, copper plates cost iron ore! This continues, so once we get to electronic circuits, we have iron ore, copper ore, iron plates, copper plates, and copper cable as valid prereqs/ingredients to choose from.
 
 Since at the end, the same topological ordering still applies to our new graph, it is still completable (in the same order, no less). Below, we show a possible result of this process. Notice that the recipe to item connections haven't changed, just the connections from items to recipes, since we're only randomizing ingredients rather than results.
 
@@ -95,3 +129,7 @@ The shuffle strategy also comes with the benefit that the dummy prereqs we menti
 # Drawbacks
 
 Although the prereq shuffle turns out to be quite a robust, flexible method, it does have its drawbacks. The primary one is that it does not randomize the large-scale structure of the game much. You'll never get huge progression skips like having atomic bombs as ore with prereq shuffle, for example. To accomplish this, it is necessary to use another algorithm with higher chance of failure, like [slot scramble](Slot-scramble), or introduce [multipass methods](Multipass-methods).
+
+Additionally, it relies on the assumption that prereqs have to all come before their dependents, which is not true for OR nodes. An OR nodes like an item could be unlocked by some recipe initially, and then much later have another way of getting it that's perhaps more efficient. Thus, not every way of getting an item must happen before that item. On the other hand, every item needed for a recipe must be "get-able" before we can craft the recipe.
+
+This can be bypassed via considering each incoming edge of an OR node as being randomized independently. This works because an AND node with indegree one (i.e.- one incoming edge) is the exact same as an AND node of indegree one. Still, more elegant solutions that inherently deal with the AND/OR difference might create better randomization results.
