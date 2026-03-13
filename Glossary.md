@@ -2,6 +2,8 @@
 
 **Dependency graph:** A directed graph that represents all the "dependencies" between abilities in a game.
 
+**Entity:** An in-world object in Factorio, excluding tiles, decoratives, and asteroid chunks. Note that asteroid chunks are only separated by the engine for performance reasons, and logically behave mostly like entities. Still, randomizer respects the distinction by the engine, so asteroid chunks are separate node types.
+
 **Graph randomization:** A randomization that changes fundamental game progression. See [here](Graph-randomization-algorithms). Contrasts to *numerical randomization* and *structural randomization*
 
 **Head:** The end of a *subdivided* edge, closer to its end. These are almost always OR nodes.
@@ -17,6 +19,8 @@
 **Numerical randomization:** A randomization that involves changing a number. Easier to balance, often only requiring some game knowledge to set good limits. Contrasts to *graph randomization* and *structural randomization*.
 
 **Prereq shuffle:** The flagship algorithm for the randomizer. See [here](Prereq-shuffle).
+
+**Randomizer:** Refers to this specific randomizer when not otherwise specified.
 
 **Reflection:** The process of "reflecting" the changes in the *dependency graph* onto the actual game. See [here](Reflection).
 
