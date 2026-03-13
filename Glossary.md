@@ -28,6 +28,8 @@
 
 **Spec:** The list of all randomizations, along with parameters like the settings that turn them on/off.
 
+**Spoof:** Creation of special nodes in the dependency graph that don't relate to real game structure. Not a technical term and often used loosely in any context where extra "fake" nodes are created for logic/randomization purposes.
+
 **Structural randomization:** A randomization that involves changing more than just a number up or down like in *numerical randomization*, but doesn't affect progression like *graph randomization*. For example, changing the offsets of an inserter, or scrambling icons. Currently called "misc randomizations" in the code. Note: these were previously called "misc randomizations," but I am [hoping to change](https://github.com/exfret/propertyrandomizer/issues/17) this.
 
 **Subdivision:** The process/result of splitting all edges of the graph by two additional nodes in the middle of each edge, called the edge's *base* and *head*.
