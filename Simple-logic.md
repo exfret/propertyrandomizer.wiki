@@ -11,16 +11,84 @@ The first version of the dependency graph in Factorio, and to a large extent the
 
 Other than metadata used for keeping track of corresponding prototypes/Factorio objects, that's it.
 
-# Node types
+# Example node types
 
-It's best to look into the code directly for the exact node types. Some of the most important, as of the writing of this, are listed below.
+Below is an image of common node types with arrows from one node to another when the first depends on the second. Red nodes are AND's and yellow nodes are OR's.
 
-**TODO:** List common nodes
+<p align="center">
+  <img src="https://i.imgur.com/zH6kH6H.png" width="500">
+  <br>
+  This is an extremely simplified model for conceptual aid and not accurate to actual code representation
+</p>
+
+It's best to look into the code directly for the exact node types. Some of the most important, as of the writing of this, are listed below. Sub-lists below each node type show common prerequisite dependencies for that node type. The dependencies listed are simplified to better paint a conceptual picture and not completely accurate. **This is a simplified conceptual model.** In particular, there are many extra *intermediate nodes*, the purpose of which is covered in the section below. Also note special space age based nodes are covered in the section on surfaces.
+
+1. **build-entity (AND):** The ability to build an entity.
+    1. Depends on any **item** nodes for items placing the entity.
+    2. Depends on any **surface** nodes with tiles on which the entity can be built.
+2. **fluid (OR):** Ability to create a fluid and hold it somewhere.
+    1. Depends on **recipe** nodes that create the fluid.
+    2. Depends on **mine-entity** nodes for resources like crude oil patches that produce the fluid.
+    3. Depends on **operate-entity** nodes for offshore pumps that create the fluid.
+3. **item (OR):** Whether an item can be "gotten"/held in some inventory.
+    1. Depends on any **recipe** nodes for recipes producing this item.
+    2. Depends on **mine-entity** nodes for entities that give this item when mined.
+4. **mine-entity (AND):** The ability to mine an entity, including access to the entity and any mining fluid, etc.
+    1. Depends on the **spawn-entity** node to access this entity.
+    2. Depends on an **operate-entity** node for something that can mine this entity (usually the player character, which is always operable, or a special mining machine in the case of some resources that can't be hand-mined like uranium ore and crude oil).
+5. **operate-entity (AND):** Power, heating, and anything else needed for a machine-like entity to actually work.
+    1. Depends on the **spawn-entity** node for this entity.
+    2. Depends on a few other special nodes not covered here, such as fuel if a burner-powered machine, electricity (which is its own rabbit hole), any special fluids (in the case of steam engines, etc.), and so on.
+6. **recipe (AND):** Whether a recipe can be crafted. Includes operability of the machine to craft it as well as the ability to unlock it with a technology.
+    1. Depends on any **items** in the recipe.
+    2. Depends on any **fluids** in the recipe.
+    3. Depends on the ability to craft recipes from this recipe's **recipe-category**.
+    4. Depends on **technology** nodes to unlock this recipe.
+7. **recipe-category (OR):** The ability to craft recipes of a certain type (like "chemistry" recipes) using a corresponding machine.
+    1. Depends on **operate-entity** for buildings that can craft from this recipe category.
+8. **spawn-entity (OR):** Ability to come across the entity in the world. This usually happens via autoplaced entities on planets that the player has access to, or via being built.
+    1. Depends on the **build-entity** node for this entity.
+    2. Depends on any **surface** node where this entity is autoplaced.
+9. **surface (OR):** Whether a player has access to a specific surface, including planets and space surfaces.
+    1. Automatically satisfied as a source node when it comes to the starting planet (in vanilla Factorio, this is Nauvis). See the section on surfaces below for more info when it comes to other surfaces.
+10. **technology (AND):** Researchability of a technology.
+    1. Depends on prerequisite **technology** nodes.
+    2. Depends on **item** nodes for the science packs needed.
+    3. Depends on **operate-entity** nodes for a lab to conduct research.
 
 # Optimization
 
-**TODO:** Go over lookups
+The actual dependency graph is a bit more complicated. Here is a similar image to the above one showing the state of the old logic node type dependencies early in development.
+
+<p align="center">
+  <img src="https://i.imgur.com/savZNNW.png" width="500">
+  <br>
+  Blue represents SOURCE nodes (AND's with no prerequisites) and gray nodes were works-in-progress at the time this image was created
+</p>
+
+Even the above image is not a complete picture, as some node types have been added since this image was made. However, it should at least be of a similar scale. Also note that above are the node *types*. Each type will have many instances. So "item nodes" are a type of node, with instances including things like iron plates, copper plates, etc. Hopefully, this gives an appreciation of the scale of the graph. In the next section, we cover why the graph is so large.
+
+Due to scale, it is important to optimize the graph and reduce node instances and connections when possible. Thus, entity nodes are only created for relevant entities, so for example excludes explosions. These are technically entities for engine purposes, but don't lead to any sort of progression like new items or crafting capabilities, so are ignored during graph creation. Lookup tables are also created beforehand to aid during graph construction. The code for them could be improved; see [here](https://github.com/exfret/propertyrandomizer/issues/19) for more info.
+
+# Intermediate nodes
+
+One reason there are so many node types is that the structure of a node is extremely slick, causing more nodes to be necessary for complex logic. In particular, nodes are only OR or AND, so a more complex boolean combination requires separating out nodes. For example, the condition for whether a recipe can be unlocked is an OR across technologies that unlock them (it only requires one unlocking recipe). However, recipes are AND nodes, so a new node type is actually created for each recipe not enabled from the start, a `recipe-tech-unlock` node, which is an OR node and depends on all techs that could unlock its corresponding recipe.
+
+This is not as huge a drawback as it seems. First, many algorithms, like the sorting algorithms (which have already become increasingly complex), can be made simpler when nodes only have two possible logical types. Second, randomizer's logic does not introduce unnecessary semantics, like which things are locations and which are unlockables (these semantics can be helpful in some games, especially in metroidvanias, but aren't so applicable to Factorio). Third, and most important, randomizer takes the approach of randomizations corresponding exactly to edge changes in the dependency graph. Thus, more *types* of connections lead to more flexibility in what randomizations can be done.
+
+In fact, *spoof* nodes/edges are sometimes added during randomizations to allow for extra possibilities. For example, a "spoofed" spoil result node might be created that communicates to the randomization process that anything could spoil. This then allows any item to enter the pool for *potentially* spoiling. This is useful since randomizations like [prereq shuffle](Prereq-shuffle) a;ldkf
+
+Still, though, this process is brittle, as many logical operations like "having at least half of these prerequisites" cannot be encoded easily. (Since OR/AND form a [complete](https://en.wikipedia.org/wiki/Functional_completeness) gate set, everything is at least still *possible*, but graph size and organization could suffer). Additionally, even accounting for randomizer having more complete logic than other randomizers, like archipelago, the size of its dependency graph is much larger, as shown below.
+
+<p align="center">
+  <img src="https://i.imgur.com/gce3Fzb.png" width="500">
+  <br>
+  Even the unofficial space age dependency graph for the archipelago randomizer is much smaller than the randomizer's base game one
+</p>
+
+# Compat nodes
 
 # Specifying to surfaces 
 
 **TODO:** Go over surface node duplication and switch into talking about contexts
+Talk about how space surfaces are handled
