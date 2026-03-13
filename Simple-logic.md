@@ -76,7 +76,7 @@ One reason there are so many node types is that the structure of a node is extre
 
 This is not as huge a drawback as it seems. First, many algorithms, like the sorting algorithms (which have already become increasingly complex), can be made simpler when nodes only have two possible logical types. Second, randomizer's logic does not introduce unnecessary semantics, like which things are locations and which are unlockables (these semantics can be helpful in some games, especially in metroidvanias, but aren't so applicable to Factorio). Third, and most important, randomizer takes the approach of randomizations corresponding exactly to edge changes in the dependency graph. Thus, more *types* of connections lead to more flexibility in what randomizations can be done.
 
-In fact, *spoof* nodes/edges are sometimes added during randomizations to allow for extra possibilities. For example, a "spoofed" spoil result node might be created that communicates to the randomization process that anything could spoil. This then allows any item to enter the pool for *potentially* spoiling. This is useful since randomizations like [prereq shuffle](Prereq-shuffle) a;ldkf
+In fact, *spoof* nodes/edges are sometimes added during randomizations to allow for extra possibilities, showcasing how extra nodes/edges can be useful for randomization. For example, a "spoofed" spoil result node might be created that communicates to the randomization process that anything could spoil. This then allows any item to enter the pool for *potentially* spoiling. This is useful since randomization algorithms like [prereq shuffle](Prereq-shuffle) only allow allow edges to come from nodes that already had out-edges.
 
 Still, though, this process is brittle, as many logical operations like "having at least half of these prerequisites" cannot be encoded easily. (Since OR/AND form a [complete](https://en.wikipedia.org/wiki/Functional_completeness) gate set, everything is at least still *possible*, but graph size and organization could suffer). Additionally, even accounting for randomizer having more complete logic than other randomizers, like archipelago, the size of its dependency graph is much larger, as shown below.
 
@@ -86,7 +86,13 @@ Still, though, this process is brittle, as many logical operations like "having 
   Even the unofficial space age dependency graph for the archipelago randomizer is much smaller than the randomizer's base game one
 </p>
 
+A future project could be simplifying and expanding the capabilities of logic.
+
 # Compat nodes
+
+"Compat" nodes are used to enforce certain constraints that aren't logically necessary, but needed for a reasonable gameplay experience. These include things like "early enough mining drills," "early automation," etc. They're created by making extra edges (similar to as in *spoofing*) *from* the thing that we want to be early *to* a milestone that we'd like it before. For example, we might make an edge from the first assembling machine to any technologies requiring at least two science packs so to force it to be buildable within the first science pack.
+
+Sometimes, we add extra nodes, too, like a special "assembling machine" node that is an OR over assembling machines, and use that node. This is so that we don't have to choose specifically for the first one to be available, just *some* assembling machine to be available early.
 
 # Specifying to surfaces 
 
