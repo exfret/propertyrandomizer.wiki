@@ -1,4 +1,4 @@
-_This page goes over a more advanced algorithm and at the very least requires basic knowledge of [topological sorts](Sorting) and the [dependency graph](Encoding-dependencies) in the first place. You probably should read the article about the primary algorithm, [prereq shuffle](Prereq-shuffle) first._
+_This page goes over a more advanced algorithm and at the very least requires basic knowledge of [topological sorts](Sorting) and the [dependency graph](Encoding-dependencies) in the first place. You probably should read the article about the primary algorithm, [prereq shuffle](Prereq-shuffle) first. Also, as this page is heavy on new vocabulary, it might be useful to reference the [glossary](Glossary) when needed._
 
 # The goal
 
@@ -85,13 +85,43 @@ This algorithm was inspired by forward fill, described [here](https://repository
 However, there are also some important differences:
 
 1. Slot scramble proceeds through the slots in topological ordering, whereas forward fill usually chooses a random available location
-2. Slot scramble refers to a shortest path when "stuck," which works well in the context of Factorio where there are many "extraneous" unlocks not needed for completing the game
-3. Slot scramble works on arbitrary nodes with enough creativity rather than needing a semantic "location" and "item" distinction
+2. Slot scramble refers to a shortest completion path as reference when "stuck," which works well in the context of Factorio where there are many "extraneous" unlocks not needed for completing the game
+3. Slot scramble works on arbitrary nodes with enough creativity rather than needing a semantic "location" and "item" distinction (I think this is the primary difference)
 4. Slot scramble uses a "reservation" system that succeeds frequently enough to not need backtracking
 
 I believe slot scramble can is therefore more ideal in specific contexts, especially within Factorio.
 
+**A note on terminology:** We can think of slots as "homes" for the travelers, which they are scrambling to get matched to, thus the name. I'm not sure if this is the best terminology, but I wanted to depart from the usual "location/item" distinction in other randomizers due to the semantic overloading there. As with the recipe tech unlock example, not all "locations" are physical locations in the game, and not all "items" are actual pickups. This is especially problematic in the case of item randomization, where we would end up saying things like "this item item gets connected to this item location."
+
 # The core loop
+
+The big goal is to assign a traveler to each slot. Below is some lua (pseudo)code that summarizes the main routine. We can already see the two main failure cases.
+
+```lua
+for _, slot in pairs(sorted_slots) do
+    if not reachable(slot) then
+        error()
+    end
+
+    local found_trav = false
+    for trav_ind, trav in pairs(shuffled_travelers) do
+        if not is_used[trav_ind] and is_compatible(slot, trav) then
+            associate(slot, trav)
+            is_used[trav_ind] = true
+            found_trav = true
+            break
+        end
+    end
+
+    if not found_trav then
+        error()
+    end
+end
+```
+
+The above algorithm needs several optimizations before it succeeds frequently enough to be used in practice. The first easy one is to not force us to 
+
+TODO: slot reachability (associating surface in old method; this being a subtle issue)
 
 TODO: Reachability (heuristic)
 
