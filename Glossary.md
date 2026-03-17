@@ -36,7 +36,7 @@
 
 **Reflection:** The process of "reflecting" the changes in the *dependency graph* onto the actual game. See [here](Reflection).
 
-**Room:** A place where abilities can be specified to, especially when dealing with *contexts*. Usually, there is one main one for each planet *prototype* and for each space platform *prototype*, with potential subcontexts for *automatability* and *isolatability* .
+**Room:** A place where abilities can be specified to, especially when dealing with *contexts*. Usually, there is one main one for each planet *prototype* and for each space platform *prototype*, with potential subcontexts for *automatability* and *isolatability*.
 
 **Slot:** A "place" that *travelers* can be matched to; especially in [slot scramble](Slot-scramble).
 
