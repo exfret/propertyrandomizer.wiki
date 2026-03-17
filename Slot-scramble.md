@@ -106,6 +106,7 @@ for _, slot in pairs(sorted_slots) do
     local found_trav = false
     for trav_ind, trav in pairs(shuffled_travelers) do
         if not is_used[trav_ind] and is_compatible(slot, trav) then
+            -- Create an edge from this slot to this traveler
             associate(slot, trav)
             is_used[trav_ind] = true
             found_trav = true
@@ -119,12 +120,67 @@ for _, slot in pairs(sorted_slots) do
 end
 ```
 
-The above algorithm needs several optimizations before it succeeds frequently enough to be used in practice. The first easy one is to not force us to 
+The above algorithm needs several optimizations before it succeeds frequently enough to be used in practice. The first easy one is to go through slots until we find a reachable one rather than adhering super strictly to the same topological sorting. However, we still suffer the primary enemy of slot scramble and all things happy and fun in the world of randomizers: bottlenecks. Naively, we'll quickly corner ourselves into a situation where *no* slots are reachable.
 
+One way to solve this, which was initially the way item randomization worked, was to only use travelers that would have been reachable according to the old graph for slot assignment. For example, we wouldn't probably wouldn't end up replacing steam engines with low density structures as by the time we've reached the steam engine slot, low density structures are not yet available. Thus, we have something like the following helper function.
+
+```lua
+local function trav_is_vanilla_reachable(trav)
+    -- The node corresponding to trav in the original graph will have the same key
+    local trav_key = node_to_key(trav)
+    -- orig_slot_trav_graph is the vanilla graph pre-randomization, but after the slot/trav split
+    local trav_in_vanilla_graph = orig_slot_trav_graph.nodes[trav_key]
+    -- remaining_slots should contain all the yet-unassigned slots
+    local sort_info = top_sort_with_blacklist(orig_slot_trav_graph, remaining_slots)
+    -- Find if trav is reachable in the original graph without using any of the unassigned slots
+    if sort_info.reachable[trav] then
+        return true
+    else
+        return false
+    end
+end
+```
+
+We then check this on every traveler as an extra check. But this has the massive disadvantage of completely nullifying our intention for slot scramble in the first place, which was to allow larger progression skips.
+
+# Path methods and reservations
+
+Fundamentally, we want a way to unlock more things when we get stuck. So there are two things going on here. First, we want to find travelers that are likely to unlock a lot more things. Second, we want to sense when we "are stuck" and use these travelers to get ourselves unstuck. For the first, we don't use just any "vanilla reachable" traveler, but rather ones that are also along a [critical path](Critical-paths). The second requires a little more finesse if we are to avoid backtracking, which is one of the primary motivations of slot scramble.
+
+This may seem like an impossible task. After all, as soon as we get stuck, we would have to "undo" a previous move, right? The solution is to allow make these "undos" not change reachability, thus prevent an actual reset to an earlier state. This is done by having some matches between slots and travelers be not "satisfied" until later in the process. We don't make the connection from the slot to the traveler until later, so this tentative matchup can be switched out without worrying about undoing any work. After some thought/testing, a good rule of thumb seems to be to have slot-traveler matchups as tentative until the traveler is vanilla reachable (according to the helper function above). This expands our slot scramble pseudocode routine to the following. (Don't worry it will get even longer).
+
+```lua
+for i = 1, #sorted_slots do
+    local found_slot_trav_pair = false
+
+    for _, slot in pairs(sorted_slots) do
+        if slot_is_absolute_reachable(slot) then
+            for trav_ind, trav in pairs(shuffled_travelers) do
+                if not is_used[trav_ind] and is_compatible(slot, trav) then
+                    -- Create an edge from this slot to this traveler
+                    associate(slot, trav)
+                    is_used[trav_ind] = true
+                    found_slot_trav_pair = true
+                    break
+                end
+            end
+
+            if found_slot_trav_pair then
+                break
+            end
+        end
+    end
+
+    if not found_slot_trav_pair then
+        error()
+    end
+end
+```
+
+TODO: Discuss "absolute reachability" (bring in contexts here)
+TODO: Discuss vanilla reachability for travs as simply a heuristic
+
+TODO: interaction with contexts/reachability
 TODO: slot reachability (associating surface in old method; this being a subtle issue)
-
-TODO: Reachability (heuristic)
-
-# Reservations
 
 TODO: Discuss dummies
