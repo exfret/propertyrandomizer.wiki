@@ -98,7 +98,42 @@ A future project could be simplifying and expanding the capabilities of logic.
 
 Sometimes, we add extra nodes, too, like a special "assembling machine" node that is an OR over assembling machines, and use that node. This is so that we don't have to choose specifically for the first one to be available, just *some* assembling machine to be available early.
 
-# Specifying to surfaces 
+# Specifying to surfaces
 
-**TODO:** Go over surface node duplication and switch into talking about contexts
-Talk about how space surfaces are handled
+So far, this all applies to base game, which includes a single surface where things can happen on, where recipes can be crafted, where items can be mined, etc. Things get a lot more complex in space age, where there are many different surfaces. Moreover, things you can do on one might not be doable yet on another, or even "doable" at all. For example, there is are fluid types node in logic (as discussed above), so in particular there is the fluid-type *lava* node, corresponding to being able to produce and hold lava from Vulcanus. In the game, however, lava can't be barreled, and therefore can't be brought to any other planets.
+
+<p align="center">
+  <img src="https://i.imgur.com/2oR2wLf.png" width="500">
+  <br>
+  Green players can't be trusted; this one has lava on Nauvis, so they're a dirty cheater!
+</p>
+
+This isn't something we can just ignore, either. The recipe shown on that foundry is not strictly marked in the game files as Vulcanus-only, but effectively is locked to that planet since the lava ingredient can only be found there. (This was done for balancing reasons, as the lava recipes are very powerful).
+
+<p align="center">
+  <img src="https://i.imgur.com/x0MpAj4.png" width="500">
+  <br>
+  The green player has atoned for their sins and brought the lava back to Vulcanus
+</p>
+
+Thus, we *must* keep track not only of what is "doable," but also *where*. In simple logic, this is done with a "cross product construction," where each node that could exist differently on different surfaces is split into several nodes. So instead of just a "fluid: lava" node, there is one for each planet, and for the space platform.
+
+<p align="center">
+  <img src="https://i.imgur.com/0oTV2RS.jpeg" width="700">
+  <br>
+  The single node for the lava fluid is now six different nodes
+</p>
+
+The graph therefore sort of functions like six separate ones, except for a few key spots where the different "colors" of nodes intermingle. First, there are very specific situations where one color points to another. For example, one can drop down an item from a space platform onto any planet, so there is thus an edge from item nodes corresponding to the space platform toward every other node for items of the same type. Second, some nodes aren't specific to any surface, like technologies, which don't exist in-world and have "global" effects.
+
+**Technical remark:** _It may seem to a seasoned Factorio player that if we're counting space and planets separately, there should be 5+7=12 types of surfaces (5 planets and 7 space locations, 2 of which don't have a corresponding planet), but almost all relevant properties in the API (like craftable recipes) are actually defined for *space platforms* rather than the places a platform can be. Confusingly, space platform prototypes in the API are called "surfaces," and have nothing to do with space surfaces, or surfaces as a control phase construct, or the surface concept for nodes here. Partly for that reason, I've switched to calling the different "areas" for abilities "rooms," which also aligns better with the terminology from other randomizers. Thus, the number of room is the number of space platform prototypes, plus the number of planet prototypes. The only drawback to this is that it feels a little wrong to call a whole planet the size of Earth simply a "room."_
+
+The big issue with this approach is that randomization in this mod fundamentally proceeds via changing where edges point, but here there is extra meta-information for some edges. Namely, we need to keep track of the fact that changing the iron plate recipe ingredients doesn't *just* change the edge from iron ore to iron plates on Nauvis, but also on Vulcanus, Gleba, Aquilo, Fulgora, and the space platform. So instead of doing a simple operation like on the left, we have to do the thing on the right.
+
+<p align="center">
+  <img src="https://i.imgur.com/oQC8fjg.jpeg" width="700">
+  <br>
+  My head hurts
+</p>
+
+There are logical consequences too, apart from just "oh I have to manipulate this graph in a bit more complex manner." However, I'd rather tell you about my [solution](Logic-with-contexts) to the problem instead of ranting about the headaches this has caused.
