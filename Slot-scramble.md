@@ -1,1 +1,1 @@
-TODO
+_This page goes over a more advanced algorithm and at the very least requires basic knowledge of [topological sorts](Sorting) and the [dependency graph](Encoding-dependencies) in the first place. You probably should read the article about the primary algorithm, [prereq shuffle](Prereq-shuffle) first._
