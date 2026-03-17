@@ -32,6 +32,10 @@ Once these special cases are accounted for, things just magically work out! Inde
 
 TODO: A Kahn-sort like example but with the contexts system?
 
+# Automatability and isolatability
+
+TODO: Discuss extended contexts
+
 # Drawbacks
 
 TODO: Discuss "maybe this was overkill"
