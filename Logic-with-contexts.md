@@ -26,6 +26,8 @@ The fundamental operations are now that AND nodes output the *intersection* of t
 
 As it turns out, this almost works, except for two special cases. The first is that some nodes should be considered reachable everywhere as soon as they are reachable somewhere. Most importantly, *technologies* are this way (once you unlock a technology, its effects apply everywhere). We call these context *forgetters*. Second are what I call context *emitters*. These always emit the same *one* context no matter what the contexts along their incoming edges are. The only examples of these types of nodes are those representing the rooms (planets and the space platform). No matter how you reach these nodes, once you're there, you're within their context. In other words, no matter how you've reached Vulcanus (probably from the space platform), everything reached after Vulcanus is now within the context of Vulcanus (rather than the space platform).
 
+TODO: Image showcasing three node types!
+
 Once these special cases are accounted for, things just magically work out! Indeed, the vast majority of Factorio reachability logic functions with this simple intersection/union trick.
 
 # An example
