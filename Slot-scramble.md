@@ -106,11 +106,11 @@ for _, slot in pairs(sorted_slots) do
     end
 
     local found_trav = false
-    for trav_ind, trav in pairs(shuffled_travelers) do
-        if not is_used[trav_ind] and is_compatible(slot, trav) then
+    for _, trav in pairs(shuffled_travelers) do
+        if not is_used[trav] and is_compatible(slot, trav) then
             -- Create an edge from this slot to this traveler
             associate(slot, trav)
-            is_used[trav_ind] = true
+            is_used[trav] = true
             found_trav = true
             break
         end
@@ -151,42 +151,96 @@ We then check this on every traveler as an extra check. But this has the massive
 
 Fundamentally, we want a way to unlock more things when we get stuck. So there are two things going on here. First, we want to find travelers that are likely to unlock a lot more things. Second, we want to sense when we "are stuck" and use these travelers to get ourselves unstuck. For the first, we don't use just any "vanilla reachable" traveler, but rather ones that are also along a [critical path](Critical-paths). The second requires a little more finesse if we are to avoid backtracking, which is one of the primary motivations of slot scramble.
 
-This may seem like an impossible task. After all, as soon as we get stuck, we would have to "undo" a previous move, right? The solution is to allow make these "undos" not change reachability, thus prevent an actual reset to an earlier state. This is done by having some matches between slots and travelers be not "satisfied" until later in the process. We don't make the connection from the slot to the traveler until later, so this tentative matchup can be switched out without worrying about undoing any work. After some thought/testing, a good rule of thumb seems to be to have slot-traveler matchups as tentative until the traveler is vanilla reachable (according to the helper function above). This expands our slot scramble pseudocode routine to the following. (Don't worry it will get even longer).
+This may seem like an impossible task. After all, as soon as we get stuck, we would have to "undo" a previous move, right? The solution is to allow make these "undos" not change reachability, thus prevent an actual reset to an earlier state. This is done by having some matches between slots and travelers be not "satisfied" until later in the process. We don't make the connection from the slot to the traveler until later, so this tentative matchup can be switched out without worrying about undoing any work. After some thought/testing, a good rule of thumb seems to be to have slot-traveler matchups as tentative until the traveler is vanilla reachable (according to the helper function above). This expands our slot scramble pseudocode routine to the following.
+
+Below, we also include the following new subroutines/variables. We don't give code for them here, but they should be clear how to implement, or at least make more sense after some more discussion below.
+
+1. `slot_is_absolute_reachable` finds if a slot is now reachable in the randomized graph, using only the slot-traveler connections we've made so far. This has some intricacy with surfaces, which we'll discuss below.
+2. Instead of keeping track of an `is_used` variable for the travelers, we keep track of the slot assigned to a traveler and check if this is `nil`.
+3. `reservations` is a list of slots that have reserved travelers rather than connections that are now permanently decided. An edge is only added from slots to matched travelers when their reservations become permanent.
+4. `update_reservations` finds vanilla reachable travs in reserved slots, and then makes their reservations permanent, and updates what's reachable (hopefully finding new slots).
 
 ```lua
 -- Slot scramble version 2
 
 for i = 1, #sorted_slots do
-    local found_slot_trav_pair = false
+    -- Proposed slot-traveler match
+    local found_slot
+    local found_trav
 
-    for _, slot in pairs(sorted_slots) do
-        if slot_is_absolute_reachable(slot) then
-            for trav_ind, trav in pairs(shuffled_travelers) do
-                if not is_used[trav_ind] and is_compatible(slot, trav) then
-                    -- Create an edge from this slot to this traveler
-                    associate(slot, trav)
-                    is_used[trav_ind] = true
-                    found_slot_trav_pair = true
+    -- Repeatedly boot reservations until we've found a valid pair
+    while true do
+        for _, slot in pairs(sorted_slots) do
+            if slot_is_absolute_reachable(slot) then
+                for _, trav in pairs(shuffled_travelers) do
+                    if trav_to_slot[trav] == nil and is_compatible(slot, trav) then
+                        -- Create this connection as a reservation at first
+                        found_slot = slot
+                        found_trav = trav
+                        break
+                    end
+                end
+
+                if found_slot ~= nil then
                     break
                 end
             end
+        end
 
-            if found_slot_trav_pair then
-                break
+        if found_slot == nil then
+            -- Beginning of reservation logic
+            -- Boot a reserved slot in favor of travelers that are more likely to make more slots reachable
+            -- We judge "likeliness" by whether they're vanilla reachable
+
+            -- First, if there are no reservations to boot, this is a failure case
+            if #reservations == 0 then
+                error()
+            end
+
+            local booted_successfully = false
+
+            -- Go through reservations in backward order, so that we don't try overriding earlier reservations more
+            for j = #reservations, 1, -1 do
+                local reserved_slot = reservations[j]
+                local old_trav = slot_to_trav[reserved_slot]
+                -- Try to find a new valid traveler
+                for _, new_trav in pairs(shuffled_travelers) do
+                    if trav_to_slot[new_trav] == nil and is_compatible(slot, new_trav) and trav_is_vanilla_reachable(new_trav) then
+                         table.remove(reservations, j)
+                         slot_to_trav[slot] = new_trav
+                         trav_to_slot[old_trav] = nil
+                         trav_to_slot[new_trav] = slot
+
+                         -- Since trav is vanilla reachable, it will be found in update_reservations
+                         update_reservations()
+
+                         booted_successfully = true
+                         break
+                    end
+                end
+
+                if booted_successfully then
+                    break
+                end
             end
         end
     end
 
-    if not found_slot_trav_pair then
-        error()
+    slot_to_trav[found_slot] = trav
+    trav_to_slot[found_trav] = slot
+    if not trav_is_vanilla_reachable[trav] then
+        table.insert(reservations, slot)
     end
+    update_reservations()
 end
 ```
 
-TODO: Discuss "absolute reachability" (bring in contexts here)
-TODO: Discuss vanilla reachability for travs as simply a heuristic
+Notice that we haven't used the critical path algorithm yet. This can be incorporated by first searching over things on the critical path when finding a traveler to replace one in a reserved slot, then only if we've failed to do so using an arbitrary vanilla reachable traveler. There are a few other details that were skipped over as well; refer to `randomizations/graph/item-new.lua` and `randomizations/graph/unified/first-pass.lua` for exact implementations.
 
-TODO: interaction with contexts/reachability
-TODO: slot reachability (associating surface in old method; this being a subtle issue)
+Important to note is that vanilla reachability for travelers was only a heuristic to find ones that were likely to open up more slots. It is possible there are better heuristics out there. On the other hand, checking that a slot is "absolute reachable" is necessary to prevent softlocks.
+
+There is also some nuance with the notion of "reachable" when it comes to rooms. Reachability in the above algorithm is a binary concept (i.e.- either true or false), but as discussed, things can often be reachable in many ways that have to be kept track of. Currently, this is remedied by assuming a "canonical" location/way that a node is reachable. For example, lava is considered as belonging to Vulcanus. This has its limitations though in cases where a node may be considered as belonging to any of a number of surfaces, which is a potential improvement.
+
+
 
 TODO: Discuss dummies
