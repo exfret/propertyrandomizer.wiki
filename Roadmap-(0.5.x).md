@@ -1,5 +1,3 @@
-_You might want to visit the [full roadmap](Roadmap) as well._
-
 <p align="center">
   <img src="https://i.imgur.com/YJWXSfP.jpeg" width="800">
   <br>
