@@ -24,7 +24,7 @@
 
 **Old logic:** The [basic implementation](Simple-logic) of logic that does not involve the [contexts system](Logic-with-contexts).
 
-**New logic:** The more complicated version of logic that involves the [contexts system](Logic-with-contexts). Improves upon [old implementation](Simple-logic).
+**New logic:** The more complicated version of logic that involves the [contexts system](Logic-with-contexts). Improves upon the [old implementation](Simple-logic).
 
 **Numerical randomization:** A randomization that involves changing a number. Easier to balance, often only requiring some game knowledge to set good limits. Contrasts to *graph randomization* and *structural randomization*.
 
