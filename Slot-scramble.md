@@ -243,4 +243,4 @@ There is also some nuance with the notion of "reachable" when it comes to rooms.
 
 # What's next
 
-Slot scramble is important as it's my primary method of addressing the first pass of [multipass methods](Multi-pass methods).
+Slot scramble is important as it's my primary method of addressing the first pass of [multipass methods](Multipass-methods).
