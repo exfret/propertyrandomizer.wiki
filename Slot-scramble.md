@@ -98,6 +98,8 @@ I believe slot scramble can is therefore more ideal in specific contexts, especi
 The big goal is to assign a traveler to each slot. Below is some lua (pseudo)code that summarizes the main routine. We can already see the two main failure cases.
 
 ```lua
+-- Slot scramble version 1
+
 for _, slot in pairs(sorted_slots) do
     if not reachable(slot) then
         error()
@@ -125,6 +127,8 @@ The above algorithm needs several optimizations before it succeeds frequently en
 One way to solve this, which was initially the way item randomization worked, was to only use travelers that would have been reachable according to the old graph for slot assignment. For example, we wouldn't probably wouldn't end up replacing steam engines with low density structures as by the time we've reached the steam engine slot, low density structures are not yet available. Thus, we have something like the following helper function.
 
 ```lua
+-- Vanilla reachable traveler subroutine
+
 local function trav_is_vanilla_reachable(trav)
     -- The node corresponding to trav in the original graph will have the same key
     local trav_key = node_to_key(trav)
@@ -150,6 +154,8 @@ Fundamentally, we want a way to unlock more things when we get stuck. So there a
 This may seem like an impossible task. After all, as soon as we get stuck, we would have to "undo" a previous move, right? The solution is to allow make these "undos" not change reachability, thus prevent an actual reset to an earlier state. This is done by having some matches between slots and travelers be not "satisfied" until later in the process. We don't make the connection from the slot to the traveler until later, so this tentative matchup can be switched out without worrying about undoing any work. After some thought/testing, a good rule of thumb seems to be to have slot-traveler matchups as tentative until the traveler is vanilla reachable (according to the helper function above). This expands our slot scramble pseudocode routine to the following. (Don't worry it will get even longer).
 
 ```lua
+-- Slot scramble version 2
+
 for i = 1, #sorted_slots do
     local found_slot_trav_pair = false
 
