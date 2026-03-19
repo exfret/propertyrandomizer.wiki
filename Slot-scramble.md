@@ -241,6 +241,6 @@ Important to note is that vanilla reachability for travelers was only a heuristi
 
 There is also some nuance with the notion of "reachable" when it comes to rooms. Reachability in the above algorithm is a binary concept (i.e.- either true or false), but as discussed, things can often be reachable in many ways that have to be kept track of. Currently, this is remedied by assuming a "canonical" location/way that a node is reachable. For example, lava is considered as belonging to Vulcanus. This has its limitations though in cases where a node may be considered as belonging to any of a number of surfaces, which is a potential improvement.
 
+# What's next
 
-
-TODO: Discuss dummies
+Slot scramble is important as it's my primary method of addressing the first pass of [multipass methods](Multi-pass methods). [roadmap](Roadmap-(0.5.x))
