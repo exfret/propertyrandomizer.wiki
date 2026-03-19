@@ -239,8 +239,12 @@ Notice that we haven't used the critical path algorithm yet. This can be incorpo
 
 Important to note is that vanilla reachability for travelers was only a heuristic to find ones that were likely to open up more slots. It is possible there are better heuristics out there. On the other hand, checking that a slot is "absolute reachable" is necessary to prevent softlocks.
 
-There is also some nuance with the notion of "reachable" when it comes to rooms. Reachability in the above algorithm is a binary concept (i.e.- either true or false), but as discussed, things can often be reachable in many ways that have to be kept track of. Currently, this is remedied by assuming a "canonical" location/way that a node is reachable. For example, lava is considered as belonging to Vulcanus. This has its limitations though in cases where a node may be considered as belonging to any of a number of surfaces, which is a potential improvement.
+# Limitations
+
+There is some nuance with the notion of "reachable" when it comes to rooms. Reachability in the above algorithm is a binary concept (i.e.- either true or false), but as discussed, things can often be reachable in many ways that have to be kept track of. Currently, this is remedied by assuming a "canonical" location/way that a node is reachable. For example, lava is considered as belonging to Vulcanus. This has its limitations though in cases where a node may be considered as belonging to any of a number of surfaces, which is a potential improvement.
+
+Also, slot scramble is a complex algorithm, and involves some ad hoc optimizations. This is in contrast to [prereq shuffle](Prereq-shuffle), which is clean and requires little configuration. Unfortunately, I think this is required for the complexity of what first pass requires, but simpler or more effective algorithms could be useful for the future.
 
 # What's next
 
-Slot scramble is important as it's my primary method of addressing the first pass of [multipass methods](Multipass-methods).
+Slot scramble is important as it's my primary method of addressing the first pass of [multipass methods](Multipass-methods). I would suggest reading that next!
