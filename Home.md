@@ -12,7 +12,13 @@ If you don't know what a randomizer is, I would start [here](What-is-a-randomize
 
 # Getting started
 
-**Tl;dr:** The [index](Index) has a list of recommended reading order, as well as a summary of each page afterward. Alternatively, you can read below if you'd like to browse for a more specific purpose.
+
+***
+
+
+**Tl;dr:** _The [index](Index) has a list of recommended reading order, as well as a summary of each page afterward. Alternatively, you can read below if you'd like to browse for a more specific purpose._
+
+***
 
 If you're looking to contribute, I recommend heading to the page on [contributing](Contributing).
 
