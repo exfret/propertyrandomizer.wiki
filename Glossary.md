@@ -36,6 +36,8 @@
 
 **Orand:** Portmanteau of "OR" and "AND". *Orands* are AND nodes created in a one-node *subdivision* of the prereq edges of an OR node. This allows *prereq shuffle* to work on OR nodes by treating each prereq of the OR node as separate AND nodes.
 
+**Pebble:** A node and a context together. Represents a step in progression.
+
 **Prereq shuffle:** The flagship algorithm for the randomizer. See [here](Prereq-shuffle).
 
 **Prototype:** A concept in the Factorio modding API corresponding to the definition of a specific game object. For example, the long-handed inserter entity prototype defines all relevant properties of long-handed inserters, like rotation speeds and so on.
