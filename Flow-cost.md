@@ -1,1 +1,1 @@
-TODO
+This is a placeholder page for discussing the randomizer's cost analysis algorithm. Don't worry, it's not necessary for understanding anything else here!
