@@ -1,1 +1,1 @@
-TODO
+This is a placeholder page for discussing the randomizer's methods for finding a "critical path" through the game, which is simply an order in which all the nodes can be completed to get to a designated ending point. The implementation isn't super important for the other algorithms here, though, so no need to worry while this page is being made!
