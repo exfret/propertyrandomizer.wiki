@@ -12,6 +12,8 @@ If you don't know what a randomizer is, I would start [here](What-is-a-randomize
 
 # Getting started
 
+**Tl;dr:** The [index](Index) has a list of recommended reading order, as well as a summary of each page afterward. Alternatively, you can read below if you'd like to browse for a more specific purpose.
+
 If you're looking to contribute, I recommend heading to the page on [contributing](Contributing).
 
 If you want to learn about my randomization algorithms, check out the page on [graph randomizations](Graph-randomization-algorithms). (And hopefully you will find the problems interesting enough to help out!)
