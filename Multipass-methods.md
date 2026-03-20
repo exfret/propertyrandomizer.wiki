@@ -60,6 +60,14 @@ However, since the edge from steel plates to pumpjacks is now broken, steel plat
 
 Once we similarly break edges for crafting category (like not necessarily needing furnaces for steel plates) and tech unlocks (not necessarily even needing the steel plates to be unlocked by a technology), we see steel plates become a sort of free-floating node that could theoretically go anywhere in the graph. We have a similar situation for later recipes, like the one for assembling machine 3's, which could theoretically now be accessible at the beginning of the game with the right sorting!
 
-TODO: Add some terminology to glossary (first pass sort, multipass, etc.)
-TODO: Randomizing more could make things "easier"
-TODO: Mention why called multipass in section two (How previously the reachable things were computed on the fly), and how this also enables this approach by only needing a sort (also discovered by Nifyr). This could involve discussing the approach of creating a new graph with the green dashed ones redirected, though maybe that will just add confusion with discussing ways that don't work too much.
+# Why multipass?
+
+I call these techniques "multipass methods" because I used to find what was reachable as the prereq shuffle progressed, rather than in a separate step beforehand. It was a key observation of Nifyr that the two steps could be disconnected: we can find the reachability sort, then use this to assign prereqs afterward. Later, the breakthrough above was inspired by this key insight.
+
+The insight also allows some flexibility in *what order* we choose the prereqs in. For example, since we've already fixed what prereqs things can have, we can actually iterate over dependents in backward order, or even a completely random order altogether. Usually, a forward order is preferable, since the starting dependents are the most prereq-limited usually and should therefore be given first choice of prereqs. However, there are cases when different orderings can be helpful. This is used in technology delinearization in the current implementation of unified randomization, since processing dependents in a forward order creates an undesirably linear tech tree.
+
+# The vision
+
+I'm currently working on a potential method to come up with an initial sort that is likely to succeed with prereq shuffle using [slot scramble](Slot-scramble). A big issue is working with [contexts](Logic-with-contexts), which makes it so that the sort we create has to take into consideration that a single node could appear in the sort multiple times (up to once for each context it can have added to it). We also want to be able to potentially switch contexts for nodes, so that for example lava is on Gleba rather than Vulcanus. This requires more than just changing where it is in the sort, since within the sort it will still always have the lava context. I am open for any ideas on how to accomplish solutions to these two problems.
+
+The reason I'm so interested in going further with this method is the implications a working version of it. See [the roadmap](Roadmap-(0.5.x)) for more information.
