@@ -4,7 +4,7 @@
 
 # Overview
 
-Welcome! This wiki is for explaining the randomizer mod both in the specific context of Factorio, as well as the novel algorithms developed for it.
+Welcome! This wiki is for explaining the randomizer mod both in the specific context of Factorio, as well as the novel algorithms developed for it. If you don't know what a randomizer is, I would start [here](What-is-a-randomizer%3F)
 
 # Getting started
 
