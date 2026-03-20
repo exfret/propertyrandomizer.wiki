@@ -1,1 +1,14 @@
-TODO
+# What is reflection?
+
+Reflection is the process of "reflecting" changes in the [dependency graph](Encoding-dependencies) onto the game itself. It is the final step of the randomization process. Reflection demonstrates a key concept of the dependency graph for this randomizer that is slightly different from other randomizers: (almost) every edge represents some structure in the original game, so that changing the start/stop points of the edge can be interpreted as a change in the game itself. Here are some examples that maybe haven't occurred to you:
+
+1. Changing connections from `item` nodes to `entity-build-item` nodes corresponds to changing what item is used to build a given entity (so assembling machine 1 items may instead place electric mining drills).
+2. Connections from rooms to `entity` nodes represent that entity being automatically placed in that room, like how biters are automatically on Nauvis, or how boompuffs are on Gleba. Changing this edge corresponds to changing what is places, so maybe biters replace the boompuffs.
+3. Space connections have a planet as a prerequisite. If this is randomized, it would result in randomizing how planets connect.
+4. Although not strictly for logic progression, there is an edge from technologies to unlock effects (like extra weapon damage). Randomizing these edges would result in changing which technology unlocks those effects.
+5. Similarly, extra nodes and edges could be added for the effects that happen when a capsule, like a grenade, is thrown. With creative interpretations, these could be mixed in with ammo effects, spoil trigger effects, etc. so maybe shooting a bullet instead causes a biter to appear, and biter eggs when spoiling make a nuclear explosion.
+6. Entity randomization (currently a work in progress as of me writing this) takes this creativity to a new level, and asks what it would mean for assembling machines to get randomized to be biters (corresponds to their prereq being randomized to the node corresponding to spawning from a biter base rather than their normal `entity-build`), or for grenade explosions to be randomized to be a placeable item.
+
+The primary issues with reflection are not algorithmic, but rather knowing the API well enough and making sure things are balanced and make sense UX wise. For example, making the space connections still look pretty by perhaps moving the planets around. For this reason, it's not an especially deep issue, and so while help is greatly appreciated on it (as it's still very time consuming and difficult in different ways), there isn't as much need for documentation on this step.
+
+The easiness algorithmically though does mean that it is perhaps a good place to step in [contribute](Contributing)!
