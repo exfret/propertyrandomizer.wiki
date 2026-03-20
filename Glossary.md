@@ -2,6 +2,8 @@
 
 **Base:** The beginning of a *subdivided* edge, closer to its start. These are almost always AND nodes.
 
+**Connector:** A node that is either a *head* or a *base* node in a *subdivision*.
+
 **Context:** A specific way a node can be reached, like in an "*automatable* way in the *room* Nauvis." Nodes can have several contexts if they are reachable in many ways.
 
 **Dependency graph:** A directed graph that represents all the "dependencies" between abilities in a game.
