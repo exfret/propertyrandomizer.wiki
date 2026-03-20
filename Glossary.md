@@ -10,6 +10,8 @@
 
 **Entity:** An in-world object in Factorio, excluding tiles, decoratives, and asteroid chunks. Note that asteroid chunks are only separated by the engine for performance reasons, and logically behave mostly like entities. Still, randomizer respects the distinction by the engine, so asteroid chunks are separate node types.
 
+**First pass:** An extra initial stage in a *prereq shuffle* algorithm before the main shuffle for finding a sort that might not work for the original graph, but could still produce a valid prereq shuffle.
+
 **Forgetter:** A node that sends all *contexts* as long as it receives at least one incoming. AND nodes must still have a common context among all incoming edges to be considered as having an incoming context.
 
 **Graph randomization:** A randomization that changes fundamental game progression. See [here](Graph-randomization-algorithms). Contrasts to *numerical randomization* and *structural randomization*
@@ -22,11 +24,13 @@
 
 **Monotonicity:** The special property of logic, particularly in Factorio, where something that is unlocked stays unlocked. This is violated by some things in the Space Age expansion, such as when traveling to other planets, which is then countered by the [contexts system](Logic-with-contexts).
 
-**Old logic:** The [basic implementation](Simple-logic) of logic that does not involve the [contexts system](Logic-with-contexts).
+**Multipass:** A descriptor for *prereq shuffle* methods in general that employ a *first pass*.
 
 **New logic:** The more complicated version of logic that involves the [contexts system](Logic-with-contexts). Improves upon the [old implementation](Simple-logic).
 
 **Numerical randomization:** A randomization that involves changing a number. Easier to balance, often only requiring some game knowledge to set good limits. Contrasts to *graph randomization* and *structural randomization*.
+
+**Old logic:** The [basic implementation](Simple-logic) of logic that does not involve the [contexts system](Logic-with-contexts).
 
 **Prereq shuffle:** The flagship algorithm for the randomizer. See [here](Prereq-shuffle).
 
