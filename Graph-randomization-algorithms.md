@@ -27,4 +27,4 @@ If you know some things about game randomizers already, it is recommended that y
 
 # The algorithms
 
-TODO
+The primary algorithms involved in the randomizer are [prereq shuffle](Prereq-shuffle) (the primary/flagship one) and [slot scramble](Slot-scramble). I would read through the pages in the order listed on the [index](Index) to learn more.
