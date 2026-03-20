@@ -32,6 +32,8 @@
 
 **Old logic:** The [basic implementation](Simple-logic) of logic that does not involve the [contexts system](Logic-with-contexts).
 
+**Orand:** Portmanteau of "OR" and "AND". *Orands* are AND nodes created in a one-node *subdivision* of the prereq edges of an OR node. This allows *prereq shuffle* to work on OR nodes by treating each prereq of the OR node as separate AND nodes.
+
 **Prereq shuffle:** The flagship algorithm for the randomizer. See [here](Prereq-shuffle).
 
 **Prototype:** A concept in the Factorio modding API corresponding to the definition of a specific game object. For example, the long-handed inserter entity prototype defines all relevant properties of long-handed inserters, like rotation speeds and so on.
@@ -50,7 +52,7 @@
 
 **Structural randomization:** A randomization that involves changing more than just a number up or down like in *numerical randomization*, but doesn't affect progression like *graph randomization*. For example, changing the offsets of an inserter, or scrambling icons. Currently called "misc randomizations" in the code. Note: these were previously called "misc randomizations," but I am [hoping to change](https://github.com/exfret/propertyrandomizer/issues/17) this.
 
-**Subdivision:** The process/result of splitting all edges of the graph by two additional nodes in the middle of each edge, called the edge's *base* and *head*.
+**Subdivision:** The process/result of splitting all edges of the graph by one or two additional nodes in the middle of each edge. One node subdivisions are common in the creation of *orands*. In the case of two nodes, we refer to the additional ones as the edge's *base* and *head*.
 
 **Transmitter:** A node that transmits *contexts*. AND transmitters send on the intersection of their incoming edge's context sets, whereas OR transmitters send on the union.
 
