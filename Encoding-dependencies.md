@@ -27,13 +27,13 @@ The different colors/shapes for the node borders represent different *types* of 
 <p align="center">
   <img src="https://i.imgur.com/QMeKYHF.png" width="600">
   <br>
-  A fragment of the dependency graph just for making a lab
+  A fragment of the dependency graph just for making a lab (credit: Kotrenn)
 </p>
 
 <p align="center">
   <img src="https://i.imgur.com/GztQNDH.png" width="600">
   <br>
-  A fragment of the dependency graph for making power
+  A fragment of the dependency graph for making power (credit: Kotrenn)
 </p>
 
 Another key piece of extra structure is that of `OR` nodes versus `AND` nodes. We have been treating reachability up to this point as essentially a conjunction ("and") over all the prerequisites. That is, a recipe needs _all_ its ingredients to be crafted. However, some things, like the ability to hold an item, only require one prerequisite/way to get them. You can get uranium-235 through uranium processing or through kovarex enrichment process, for example.
