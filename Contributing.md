@@ -1,3 +1,13 @@
+# Before you start
+
+## Using the data stage debugger
+
+Before you jump in, keep in mind that **it is not recommended to use the Factorio data stage debugger with the randomizer**. Without exaggeration, the debugger increases load times by two orders of magnitude. (This isn't to disparage it; it is just the way it is).
+
+Unfortunately, the randomizer runs complex algorithms that take 10-20 seconds to load on my machine (up to a minute on others), which means it could take 10 minutes to an hour to finish with graph randomizations enabled. Even the other parts of the randomizer have not been optimized from their usual 1 second load time down to the <0.1 seconds that would make the data stage debugger bearable. I have no future plans to do this either, so even if you aren't working on the complex algorithmic part, it will take a long time to load.
+
+It is recommended you instead make good use of `log` statements for debugging and sprinkle asserts/testing throughout the code as you see fit. There is also a script in the repo for unit testing, which I may document and make more accessible in the future.
+
 # Prerequisite knowledge
 
 _If you already know Factorio modding (and some knowledge of discrete mathematics/graphs if you want to contribute to the more complicated parts of the mod), then you are already set and can skip this section._
