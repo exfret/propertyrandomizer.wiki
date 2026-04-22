@@ -32,7 +32,7 @@ With the multipass system, the randomizer is told a new order in which things sh
 
 # Isolatability
 
-Of course, this would all be still annoying with the constant planet jumping randomizer has. For that, I've designed a special [contexts system](Logic-with-contexts) that allows for a rich classification scheme of progression pieces like recipes as not *just* "reachable" or "not reachable," but also as "automatable on Gleba," "craftable in isolation on Vulcanus," "automatable on Nauvis, or craftable in isolation there, but not both," etc.
+Of course, this would all be still annoying with the constant planet jumping randomizer has. For that, I've designed a special [contexts system](Logic-with-contexts) that allows for a rich classification scheme of progression pieces like recipes as not *just* "reachable" or "not reachable," but also as "automatable on Gleba," "craftable in isolation on Vulcanus," "automatable on Nauvis, or craftable in isolation there, but not both at once," etc.
 
 With this logic, I can potentially make guarantees like being able to craft ammo in space, and not needing to jump between planets a dozen times for trigger techs to unlock just to get some other planet's science going. No longer will you need to ship in resources to build a simple rocket silo, or to even just get started somewhere. *If it all works out,* the randomization process could be made to handle these extra isolatability/automatability constraints, too!
 
@@ -54,7 +54,7 @@ One of the truly exciting thing about the new approach is that more randomizatio
 
 # Duplicates
 
-What *really* brings it together is the concept of duplication. Previously, I've discussed this in the sense of adding extra copies for key recipes/buildings/etc. so that getting screwed on one roll doesn't ruin a run. Well, I'm still doing this, but also I'm thinking *grander*. Imagine if you also randomized science packs for a longer game, or made more intermediate recipes, or more types of buildings in general? Since simple numerical changes can get boring, I'm planning on a companion mod that additionally introduces extra properties that can get randomized into things, like directionality (limited in how it can face, like in Rubia/Fun Mode), creative placement restrictions, and more!
+What *really* brings it together is the concept of duplication. Previously, I've discussed this in the sense of adding extra copies for key recipes/buildings/etc. so that getting screwed on one roll doesn't ruin a run. Well, I'm still doing this, but also I'm thinking *grander*. Imagine if you also duplicated science packs for a longer game, or made more intermediate recipes, or more types of buildings in general? Since simple numerical changes can get boring, I'm planning on a companion mod that additionally introduces extra properties that can get randomized into things, like directionality (limited in how it can face, like in Rubia/Fun Mode), creative placement restrictions, and more!
 
 <p align="center">
   <img src="https://i.imgur.com/xtGU73D.png" width="400">
